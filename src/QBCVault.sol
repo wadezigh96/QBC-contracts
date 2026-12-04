@@ -12,7 +12,7 @@ interface IERC20Minimal {
 /// @title QBCVault prototype
 /// @notice Persistent vault whose sensitive actions require authorization through a
 ///         registered post-quantum verifier seam.
-/// @dev EXPERIMENTAL PROTOTYPE. The prototype verifier is QBC-HBS v0, an
+/// @dev EXPERIMENTAL PROTOTYPE. The prototype verifier is QBC-HBS v1, an
 ///      original experimental hash-based construction that is not
 ///      standardized or audited. This vault must not hold real funds until
 ///      the complete system receives independent cryptanalysis and audit.
@@ -481,20 +481,27 @@ contract QBCVault {
         if (record.state != VerifierState.Active || record.verifier.codehash != record.codeHash) {
             revert VerifierNotActive();
         }
+        uint256 leafIndex;
         if (key.leafCount > 0) {
             if (key.nextLeafIndex >= key.leafCount) revert LeafExhausted();
-            uint256 leafIndex;
             try IQBCStatefulVerifier(record.verifier).signatureLeafIndex(signature) returns (uint256 parsed) {
                 leafIndex = parsed;
             } catch {
                 revert BadSignature();
             }
-            if (leafIndex != key.nextLeafIndex) revert LeafIndexMismatch();
+            // Accept gaps: a client that persisted its next index before
+            // releasing a signature burns that leaf on a crash or a
+            // reverting dispatch, and must be able to move on to a later
+            // leaf (which still requires the seed) instead of re-signing
+            // a second digest with the burned leaf. Indices below the
+            // high-water mark stay rejected, so reuse is still impossible.
+            if (leafIndex < key.nextLeafIndex) revert LeafIndexMismatch();
+            if (leafIndex >= key.leafCount) revert LeafExhausted();
         }
         digest = intentHash(intent);
         if (!IQBCVerifier(record.verifier).verify(key.publicKey, digest, signature)) revert BadSignature();
         key.nonce++;
-        if (key.leafCount > 0) key.nextLeafIndex++;
+        if (key.leafCount > 0) key.nextLeafIndex = leafIndex + 1;
     }
 
     function _dispatch(Intent calldata intent, bytes calldata data) internal {

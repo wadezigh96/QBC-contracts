@@ -11,14 +11,14 @@ repository; this repository contains only the on-chain BNB EVM adapter.
   binding, replay and expiry protection, a versioned verifier registry,
   root-key rotation and revocation, timelocked policy changes, limited
   AI-agent sessions, and delayed guardian recovery.
-- `src/QBCHBSVerifier.sol` — QBC-HBS v0, an original experimental stateful
+- `src/QBCHBSVerifier.sol` — QBC-HBS v1, an original experimental stateful
   hash-based signature verifier designed from first principles (one-time
   hash-chain leaves under a Merkle root).
 - `src/IQBCVerifier.sol` — verifier interfaces used by the vault.
 
 ## Status
 
-Experimental prototype only. QBC-HBS v0 is not standardized or audited, is
+Experimental prototype only. QBC-HBS v1 is not standardized or audited, is
 not proven quantum-proof forever, and must not secure real funds without
 independent cryptanalysis and audit. Tests also use a clearly named
 `MockVerifier` that is not post-quantum cryptography.
