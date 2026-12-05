@@ -13,6 +13,7 @@ jobs:
   solidity:
     name: Solidity adapter
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: foundry-rs/foundry-toolchain@v1
