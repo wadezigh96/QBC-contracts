@@ -47,4 +47,106 @@ contract QBCHBSV2Test {
         // Forward-only forgery for a different digest
         assert(!verifier.verify(GOLDEN_PUBLIC_KEY, keccak256("other"), GOLDEN_SIGNATURE));
     }
+
+    function _copy(bytes memory input) internal pure returns (bytes memory out) {
+        out = new bytes(input.length);
+        for (uint256 i = 0; i < input.length; i++) {
+            out[i] = input[i];
+        }
+    }
+
+    function test_V2DeterministicMalformedInputsAreRejected() public view {
+        // Differential fuzz seed shared with Rust and Python tests:
+        // LCG state 0x12345678, multiplier 1664525, increment 1013904223.
+        bytes memory goldenKey = _copy(GOLDEN_PUBLIC_KEY);
+        bytes memory goldenSignature = _copy(GOLDEN_SIGNATURE);
+        assert(verifier.verify(goldenKey, GOLDEN_DIGEST, goldenSignature));
+
+        bytes memory mutated = _copy(goldenSignature);
+        mutated[31] = bytes1(uint8(4));
+        assert(!verifier.verify(goldenKey, GOLDEN_DIGEST, mutated));
+        mutated[31] = goldenSignature[31];
+        mutated[0] = bytes1(uint8(0x80));
+        assert(!verifier.verify(goldenKey, GOLDEN_DIGEST, mutated));
+        mutated[0] = goldenSignature[0];
+        mutated[69 * 32 + 31] = bytes1(uint8(mutated[69 * 32 + 31]) ^ 1);
+        assert(!verifier.verify(goldenKey, GOLDEN_DIGEST, mutated));
+        mutated[69 * 32 + 31] = goldenSignature[69 * 32 + 31];
+        mutated[70 * 32 + 31] = bytes1(uint8(3));
+        assert(!verifier.verify(goldenKey, GOLDEN_DIGEST, mutated));
+
+        {
+            bytes memory truncated = new bytes(goldenSignature.length - 1);
+            for (uint256 i = 0; i < truncated.length; i++) {
+                truncated[i] = goldenSignature[i];
+            }
+            assert(!verifier.verify(goldenKey, GOLDEN_DIGEST, truncated));
+        }
+        {
+            bytes memory extended = new bytes(goldenSignature.length + 1);
+            for (uint256 i = 0; i < goldenSignature.length; i++) {
+                extended[i] = goldenSignature[i];
+            }
+            assert(!verifier.verify(goldenKey, GOLDEN_DIGEST, extended));
+        }
+        {
+            bytes memory truncated = new bytes(goldenKey.length - 1);
+            for (uint256 i = 0; i < truncated.length; i++) {
+                truncated[i] = goldenKey[i];
+            }
+            assert(!verifier.verify(truncated, GOLDEN_DIGEST, goldenSignature));
+        }
+        {
+            bytes memory extended = new bytes(goldenKey.length + 1);
+            for (uint256 i = 0; i < goldenKey.length; i++) {
+                extended[i] = goldenKey[i];
+            }
+            assert(!verifier.verify(extended, GOLDEN_DIGEST, goldenSignature));
+        }
+
+        uint8[5] memory heights = [uint8(0), 1, 3, 17, 255];
+        bytes memory mutatedKey = _copy(goldenKey);
+        for (uint256 i = 0; i < heights.length; i++) {
+            mutatedKey[63] = bytes1(heights[i]);
+            assert(!verifier.verify(mutatedKey, GOLDEN_DIGEST, goldenSignature));
+        }
+
+        uint32 state = 0x12345678;
+        mutated = _copy(goldenSignature);
+        for (uint256 i = 0; i < 32; i++) {
+            unchecked {
+                state = state * 1664525 + 1013904223;
+            }
+            uint256 position = uint256(state) % goldenSignature.length;
+            uint8 mask = uint8(1 + ((state >> 16) % 255));
+            bytes1 original = mutated[position];
+            mutated[position] = bytes1(uint8(original) ^ mask);
+            assert(!verifier.verify(goldenKey, GOLDEN_DIGEST, mutated));
+            mutated[position] = original;
+        }
+    }
+
+    function test_V2DeterministicPublicKeyMutationsAreRejected() public view {
+        // Continue the same LCG sequence used for the 32 signature
+        // mutations above, matching Rust and Python.
+        bytes memory goldenKey = _copy(GOLDEN_PUBLIC_KEY);
+        bytes memory goldenSignature = _copy(GOLDEN_SIGNATURE);
+        uint32 state = 0x12345678;
+        for (uint256 i = 0; i < 32; i++) {
+            unchecked {
+                state = state * 1664525 + 1013904223;
+            }
+        }
+        for (uint256 i = 0; i < 32; i++) {
+            unchecked {
+                state = state * 1664525 + 1013904223;
+            }
+            uint256 position = uint256(state) % goldenKey.length;
+            uint8 mask = uint8(1 + ((state >> 16) % 255));
+            bytes1 original = goldenKey[position];
+            goldenKey[position] = bytes1(uint8(original) ^ mask);
+            assert(!verifier.verify(goldenKey, GOLDEN_DIGEST, goldenSignature));
+            goldenKey[position] = original;
+        }
+    }
 }
