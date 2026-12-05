@@ -12,7 +12,7 @@ interface IERC20Minimal {
 /// @title QBCVault prototype
 /// @notice Persistent vault whose sensitive actions require authorization through a
 ///         registered post-quantum verifier seam.
-/// @dev EXPERIMENTAL PROTOTYPE. The prototype verifier is QBC-HBS v1, an
+/// @dev EXPERIMENTAL PROTOTYPE. The prototype verifier is QBC-HBS v2, an
 ///      original experimental hash-based construction that is not
 ///      standardized or audited. This vault must not hold real funds until
 ///      the complete system receives independent cryptanalysis and audit.

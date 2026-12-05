@@ -11,16 +11,16 @@ interface VmHBS {
     function chainId(uint256) external;
 }
 
-/// @notice QBC-HBS v1 tests. The embedded vector was produced by the Python
-///         client (seed 0x00..0x1f, height 2, golden intent digest) and is
-///         also asserted in the Rust client tests.
+/// @notice QBC-HBS v2 tests. The embedded vector was produced by the Python
+///         client (seed 0x00..0x1f, identifier 0x20..0x3f, height 2,
+///         randomizer 0xa0..0xbf, digest keccak256("qbc-v2-golden-intent"))
+///         and is also asserted in the Rust client tests.
 contract QBCHBSTest {
     VmHBS internal constant vm = VmHBS(address(uint160(uint256(keccak256("hevm cheat code")))));
-    bytes32 internal constant GOLDEN_DIGEST =
-        bytes32(0x0fb3a38c5cf0cb42a391df049d0d71700ae71ca5051c56bbcb68efef22101ae6);
-    bytes internal constant GOLDEN_PUBLIC_KEY = hex"0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000215f4b91a62adbe4c7db8db62dcb4cccfe428a042aa0ec619eaaab7ade86c39071b1b0e3afb60703c16a16dc6efa939a3b36b8cf94c5538dcc282bb8e75a72c38";
-    bytes internal constant GOLDEN_SIGNATURE = hex"000000000000000000000000000000000000000000000000000000000000000030a665a51a476f65a3df5babb5285a76da1383f8dc8e1792b732feb86fa2f1b9f139608252f8e3a75265742b6837b53a6a32f0200535a215c5a2457c0f0ca8c6d89eb1eac1d19735bcb1bfd07395a69d2bf88cd44512d7f52633ce9728982c8c086a23f0c0d9bd083e55a46502d4eab6754c4727059f415371fef80694c97667d9854d904c03a22b7a332f14c61b93fbf58aaf5dd8118a80e5406fdb7033a250ab6b7052fca96a46b3370b0184878b425e470b1e16d5164e7061ab0c43665dfbe0d99111ea9b463002aff3d675ccf682888bdef2b90e319b85564a9624e2f0e8671df997a159f21761492c7d94207d791971dff10e55cc2216d02456a1b67fcd4eb450d803efc492df8f67f940cc1762444c45b5da270d27a2139a43e0709f28005590ee70077b896cad2ab1148f2b4cf74b755d85cf2d3249e9c59e52852ab9f55f76cf918fb84b7cbf465f90ad7c9f87078502d5471181c9fb4a7885c320a04b27efa1850ed14d0d44e6448659c0c7d4d07783f9ce33068071607f9319f6d79154b2e247a523e5941d02753b5351103b18db2910f657e0a5a5d87bfed995fa9e94a1a7eea527295d2c74af910c55db3a77872b1e490937db7e219360c15cde3aba9bd25069b565a01b8263b4dbbe91e518ec058a73aceac3b81f83ceebef911feb46fe8a0fd70048ed494cc58cf3db1b10f169b9dc75bc0cf436068fe702bddc7078d8d5911522344846e33f353541493d7a711b2a63433afa46a39af7be471ab76c9d4a7eba0560f0bf7924bef1c63e6eabb52d7d337e048ee8f87f5622ecfe813636376e5b0e4d42244e485467a10cafa71de20304cd2fff54d6c58f2748998ee0ef02bb85e5f9c2a9a4a1c3882a7e52d66f66e1340bf6eb1032af4b26600bb758b6547586b55d32c53467ccbb174daeda8f06d69eac5f9c13845b3e6aac91b73991fd87638a9bb5ab00abc58d09c86ef558a49e9f6eabb8cfd8814bce38beaf828478f98b01db0fba20f42cde4ff9e68d950f1ea62ea52ca68f689401e448b5a43581fb64dd40ab80c31ed803e22ad3857485800cf3843b06866c993ec589f820c903b87abbb8b792b23211834a950af201704a6d66a49fea781801d2c94f845e7c397cd39f6a4bfebf7d4cb549eea556bc9e17e0102fc61076bfb393edcc6401d5537d483d3a45d83c6a423f6ec463eebb346f9e327a533f6b934bd4aaf70403a0d7068939b427307e1438170665b21c801eed7dddaa641dc0fdefbf2b2f1d9c90d08102ab859f602c51bc29b496855acc35503a9831f121e40f8d1a5c314d7e65f3670de109e009f9b0e58dd63f15a489dbc96c8eb8e8f28c95e97a8bf413364b027a640fa862d4454d4f40695a9869dc54ee7ca82654d3ef8147da9fc4f237dd4277fe87739aedbdeaad87f0dd6ec798ab5eea63186396ac1bf250e201db914fadbde3f4aab8e218bdee2200948fe0941e62d620fc5047536a3fbca5e909620216b48bfc2c3398cec7e4a639a4efd8391650d76d3097003f4f40c2fc1bd0170361fc5189218839ab0c2d6a305244272365a4bfc26af53eba606aec54e7706095859b7ecfda15c0147a3156b7da49572141836bad447e8f3213688e45d0fbee13bc89b67ab38e7052610fc10c328795233e73c3143ef1ecc52bdc3a6a141cc55d8398f2cad724ddad866f5b1283bce9fb49c32edaaa9dc3dffcd3f73e5708c729d1a1d8e720b9c4a50968791145102ad4e1f82059aa400648dbcc6c38b23292f35df702185efb7f74ddffdb55dc062f5f9e557fe73b1332689d6424c898fb2acb4afa9c44c3748bbdd2fd1d961592d8615c35c6fb4ef7fc6d9499089546a17b863fbdc29738d1045fe08e7091d5507e7d553a1b8e6d24d063efa08cee7cb7ee56954f383f298d6f466e7c45c3018735b25a6b360786fd8be26161d67b99ae8b5c2f6c967359df3bd006edd62782cf497063d25047507c378204153a6d6c5593f37a96e030d30901a668f75e38889704739a8a0614141167e12c0d46f705a71c72759aae098bf580a36d321a00cd4b723e6c5105969519859b004b4523367b60c7e82cd52509ac5f6dbe89b10841f1c4b2c36e1c611a3a7c5f7058d51d2cd9489bd0266ccad179dcf18e9f4d073163f1fcf8b8837ac22bebfbc1e9716eea94838b6b744e15b0284afcacd83e9f5137cc3b907622d4244e0e1a97015a9fabd95179f38f4e9da7e331883f6f4ec80d7db54e6b133a98590e5611c415c0abd0ac86b8bf63b6d55b96367248e2ca224f12d02039bb635117ea2766741cdbc2ca624ce93f93dc0b4b9f03f75933be4282a85bc64db46bcc4f5ef15b8da61bbde4098174bd221548bd24f2c0d64bf04f588090babc9122ef7df96a31ba82958c687388fae297b03a4f994c44e3e5b658275adf3247b7391d9b17172a46fd8bb981904823593c24c571e26aced99343aff75d00887cc01bd492e43797779097d22cd3bf18d945f510aca191a7381fba62464bdbcacaa769308456cd077877fc0926a39f5eafa1d185f899fdcc0d3fa2f723679ae560c83ef11012a08bbf926b9c55f9421fcf746d5384fbbb4871e9e6980a4f40ddc487bd6dd6f5fa8f42c6e8c85ac75c2802320baf3ff04f00c750b9909036e38877d2d96a82a58337121da3982f17a7f5e1add5395d4f19a5bcdec88191ab8eea4fca28dc714864ee68ff78fc40be8f4b41fe9c503a66192bfb470e23c4bfd0702e1252aec9a657028ba3a18366028f3ba9565273e7f0733409d031c6098962be1bd5d53fc560c17728dc81b06ced8b64833c0a15aaf44451abcb4f5f08ce1748df3dd9199659b17467f6209450c9460561c10befeaddb37b9e576d30851e7a3bbbfab4f52763772051208d4af4386d0a17aecab80b07790d07c6c774829b83cc1018ec2c18c70c8e61cf88a225201486de0b70922b2ccfbf1b936bb06f576fc97593febf21fa766ea91d0fec16d28c555e2c36f0083789b0ba69ba5c01cf00f76e4e54ad3445804026f6f09000000000000000000000000000000000000000000000000000000000000008a00000000000000000000000000000000000000000000000000000000000000002014e3a9b225c15003a2243f5c223de6abfa7de645a0bcadfebdb65f3fcde7281d5a3e3e993c0cd1b74e8b63084638f1e7072d794dfc95af5aaea38300dd9a33b";
-    bytes internal constant OTHER_PUBLIC_KEY = hex"0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000211111111111111111111111111111111111111111111111111111111111111110975cce4961e27ace100729cab30d16c54fe96bf1a8a2bd692f89fb5b2d6c83f";
+    bytes32 internal constant GOLDEN_DIGEST = bytes32(0xd12e6fa7b7a09f3b0eb519a46bf0d27cc7b531e25569619e6c1e9b340eadb09b);
+    bytes internal constant GOLDEN_PUBLIC_KEY = hex"00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f65e2fa34f1a9ffe7b4334e349057b72ad88c12c6052ee7cb4d8dfa2070df53e2";
+    bytes internal constant GOLDEN_SIGNATURE = hex"0000000000000000000000000000000000000000000000000000000000000000a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf2f54219b365f32fe02493425be464043589b74e35065353754e5135635b0515357e6b3e831e8a6172c2ba83d8ae73c8d2b6b39e51192cce37b3c90b3a49c715a1f4b8c3e49ae23a37f542d55b510ebae71ec7425000d91b90966611f1512cb0d4cc07d76451599f486db906877bbf1c2cd426ab92cc0e612b8bfcbdbfe73e95827ba37e6ab71a22c912e3496f074a9878bd43b782d4b75e628e5545376b20e588cefcbf6c67b73ff89714394488f67f60e5c56b325aa3896515b90a58be534af8e518bd1a4e84fe789b5e6cd5f406e8d57102e70ec78b6ce641d46b281c376a0d858f4014958eb4df55c4ed4b26f7d8ca4297ef474561bf7a880f9e35b6dc6d80ef279ea55a8b70c636cba7b317cb55e25f69497cc7865d9b9205fdb2986ca33300c7cca3446bbb53c63ba88d271054a5ab68ea75751c1147b26113ef829d71f3bb0464618322b84990c4d501ef29f8fc5bab8910d0476af396bf4b78483c72686c212250206f5d7836af52fbe00dd8cad7abadf042d3af4787331ef189c816beb54c76936f73ad06e27f7db735c9a21bf2b274f9068ba3423ba9c04f23a13415690142d8d1c19f2c9aff671d19ac17be3b0bb8a5812c5969e22b87feff2ed429b308c6864b2955da4524e150673fd767639e80766f6e5c5d3704b6dca3885f763a3a1ee99eaade3384e52e738985adebd46da145ea5826ee0f6cce392bc992fb9cc93da2109bbfe162794e54a79f30c18144a754273d3f0aa74097a7f957ddbe65c8643edc672b35ea4d76299ba34f1d97bd7ebd5efe186ede03ae96e84692d20d9090ac57d65e8d7a720596a6a59d5f04538bc79096ebffa3979baf0eab46b6f9ea14eaedbf16f3f13ad9cfcb6453bf12110dcfb316d04ab7b8a8be50fba120376354129cdb763d447d4ca23994f78f82a420ad54f5b91d30022806ba9e2f133e06850a134c188680aa1233be65c663acfe47386e06d3d2b21998a45439aaeba3c2e557b32b5a66d6cbbfcdc3a18d3d8bc7d211db9d568c7bc46bebc4825f3a436dbccb02dda06e064611c99eeff361524c8b43352481fb0157c058564edf1a5eccea862a698121278b88e8f7b0db4990134f3eceba5cc10ce286e2d2dfa903b75ba67cc42c57bfa18ddf12ff474cc36cee27ff9426d5ceaf420b8bb31da7aa1059a930df198b03dcb5476a95d1843b70107530cacd74c57a6f62f825254bda6727192c0967556fc6c8e23dea7e4adb6736bbda85f50e173cd2d7eb3df854a6f45eb937ac29e6d6c3a3b81045590812d5e88169bee407d18fdb1d9fceb2b19574b9eb35f64603ac9efdf9633a246a9f7ac04adcd06dcbe2b40b6dc53d76e4dc4044c6e49f79ce20ba70a93501ca20c8a36d85b945899cdfe2981285a5263d4ec1027321182e56cdd2cd49117bb9d62cde7397bccaa49b503efdfa3f964becda16ef1a58d9650f00b062f810cd4ca919e81eac7f89960aeb68863aabaebeb157eb6d9d39923222c8aadab38475bd64284e53d922e73954db626a7ed75c1c5c2e9e4212e3a19fd37a9581d62d6cde9e16666f5d086f0741604b68793a8712a3a194adc780c6de152104c2788823584f492267fac384db4a9cda5fbc4849e4adc7e898637e4f2ea4a77b55441b6001a936f74d94d962ed29ca8bb586041497d7ea5a5668cbde264356000dc4aefa158614bc373040bbc343d229b66c00f662a106ba859325bc0c99cd78f37ce414ba543cc83f65b536d489beb35ab8c7b40aeedabfa2a32048bad04bb37455041a64ced80b5077f51e35bd1fdb3a2599127eb623993131888f43d95e2281acd37c6c3d14b656c3d097d34989980aff88501d2d6f43523cb3927520263bac46bb5760c0902ad55eef39abb5840026090099923465ea30c795b6bc1ba27aad44d7a200faad856127fbf9198da4f13405d5bd84916c5940108d88fa7e667d427857c7662a660241863e10adeb8e0e07c986e371f3bbcb6242bb400bb05016a20f2e55abb597eb3c18eb93788e4c9a2290b276695dc7a8f7f1231c992aa2c98353c93799b4604149b3f5a6cef52c994e06a39cb24c2548669f3ad2e94049a633109fb59ca70f2460be9921b875ed2deaed4e18450847030e6b7a4f2a984c9425791f6552a86ae5b503b2bf52527026711fc58d083f47932ced35bc2022026d0bc66cd2b8aa206090d7c27378cb33c6e9d643be7c3b7c716ee27e9fe1c07e3c843f6f652949e77ff778e91dd0a66247d033a1aecefe2fb12400d9ac21845382b8645c24477a25ad511c27806c1167b82a39369554bd79e64840625aea154a3a08f43d7a44cc243a9c638ce278637b2a3f58555aea93484d474bcc83851f1f3bb956f662cd0dd3c1ee5c12bc0a33f627af0d3c93fcad03ade494f51061bec0d84a7ddaf58844d8e6463345a5addfdddce8d2528d26c3bb9554a55bf0487a1724d11d40d42b6db6f11418e5e48fdfe7c9a8bf28e862d6d814aeec1793dd2b95ab7b195757d005978fbfa1c936b5899177db4b38f48959e0770d717524f84a8d005814e944e38f5680cd71313bbd5ee203452dac0c8fc4ee17fd853dbdbc0a3d697f3637902be5343a88ba0bd65632211b284ab4d4bf412d5fe2cbbc272c1fc30ca0cf78266731a257bad5724ce0256d12fb49d5e3b13419adf128176f3adf782ff359f87f1a7702faca5f9b6ad5065f8107682e6113bacb2671414d5e82e58d77086c47e5430f8732d41454cc850e5135d9adf7ecd643b903bc02561e2789a6cbd09ef63f59147697cb2462c5fa253770e54fa980735a2235af4d4ea864aa7d7e2ad9f064e0caf48e30cf9fc4fa2ed346ac65bb5db50c3c3c22f22e9a9a9082598fba914e76aece0629978fabacac35bb252c0c8d2103abc025ed56a940661dea8d201f9ba521f04d95c7a829755b63e62f259a4596570747be74ab1d526b9cf389b6e7efc9e053d1e56fe74431ab1796c6592d4ad8c6c66f1f36596812a32e38b3a5c6718d40411888764d5cfeebbd653b96f0fc73a7a00000000000000000000000000000000000000000000000000000000000008c000000000000000000000000000000000000000000000000000000000000000021f64ba0fc677bd40766769c8293e986a4ee929497d4a4fe3a5f51c871680dd6985b5da5d51e10d7015a0a6e97ce77bc3b12153a4375d79102eefa52dc79ac8a2";
+    bytes internal constant OTHER_PUBLIC_KEY = hex"0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000211111111111111111111111111111111111111111111111111111111111111110975cce4961e27ace100729cab30d16c54fe96bf1a8a2bd692f89fb5b2d6c83f";
 
     QBCHBSVerifier internal verifier;
 
@@ -67,18 +67,23 @@ contract QBCHBSTest {
     }
 
     // --- Vault integration with a Solidity-side test signer mirroring the
-    //     client construction (seed-derived chains, height 2, 4 leaves). ---
+    //     client construction (height 2, 4 leaves). ---
 
     bytes32 internal constant SEED = bytes32(uint256(0x5eed));
     bytes32 internal constant KEY_ID = keccak256("hbs-root-1");
     address internal constant RECIPIENT = address(0xBEEF);
 
+    bytes32 internal constant IDENTIFIER = keccak256("hbs-identifier-1");
+    bytes32 internal constant RANDOMIZER = keccak256("hbs-randomizer-1");
+
     function _keyIdentifier() internal pure returns (bytes32) {
-        return keccak256(abi.encodePacked("QBC_HBS_KEY_ID_V1", SEED, uint8(2)));
+        return IDENTIFIER;
     }
 
     function _chainStart(uint32 leaf, uint16 chain) internal pure returns (bytes32) {
-        return keccak256(abi.encodePacked("QBC_HBS_SECRET_V1", SEED, uint8(2), leaf, chain));
+        return keccak256(
+            abi.encodePacked("QBC_HBS_SECRET_V2", SEED, IDENTIFIER, uint8(2), leaf, chain)
+        );
     }
 
     function _advance(uint32 leaf, uint16 chain, bytes32 value, uint256 startStep, uint256 steps)
@@ -89,7 +94,7 @@ contract QBCHBSTest {
         for (uint256 step = startStep; step < startStep + steps; step++) {
             value = keccak256(
                 abi.encodePacked(
-                    "QBC_HBS_CHAIN_V1", _keyIdentifier(), leaf, chain, uint8(step), value
+                    "QBC_HBS_CHAIN_V2", _keyIdentifier(), uint8(2), leaf, chain, uint8(step), value
                 )
             );
         }
@@ -102,7 +107,9 @@ contract QBCHBSTest {
         returns (bytes32)
     {
         return keccak256(
-            abi.encodePacked("QBC_HBS_NODE_V1", _keyIdentifier(), level, position, left, right)
+            abi.encodePacked(
+                "QBC_HBS_NODE_V2", _keyIdentifier(), uint8(2), level, position, left, right
+            )
         );
     }
 
@@ -111,21 +118,26 @@ contract QBCHBSTest {
         for (uint16 chain = 0; chain < 67; chain++) {
             ends[chain] = _advance(leaf, chain, _chainStart(leaf, chain), 0, 15);
         }
-        return keccak256(abi.encodePacked("QBC_HBS_LEAF_V1", _keyIdentifier(), leaf, ends));
+        return keccak256(
+            abi.encodePacked("QBC_HBS_LEAF_V2", _keyIdentifier(), uint8(2), leaf, ends)
+        );
     }
 
     function _publicKey() internal pure returns (bytes memory) {
         bytes32 left = _node(0, 0, _leaf(0), _leaf(1));
         bytes32 right = _node(0, 2, _leaf(2), _leaf(3));
         bytes32 root = _node(1, 0, left, right);
-        return abi.encode(uint8(1), uint8(2), _keyIdentifier(), root);
+        return abi.encode(uint8(2), uint8(2), _keyIdentifier(), root);
     }
 
     function _sign(bytes32 digest, uint32 leaf) internal pure returns (bytes memory) {
+        bytes32 messageHash = keccak256(
+            abi.encodePacked("QBC_HBS_MESG_V2", IDENTIFIER, uint8(2), leaf, RANDOMIZER, digest)
+        );
         uint8[67] memory digits;
         uint256 checksum = 0;
         for (uint256 i = 0; i < 32; i++) {
-            uint8 b = uint8(digest[i]);
+            uint8 b = uint8(messageHash[i]);
             digits[2 * i] = b >> 4;
             digits[2 * i + 1] = b & 0x0f;
             checksum += (15 - digits[2 * i]) + (15 - digits[2 * i + 1]);
@@ -151,7 +163,7 @@ contract QBCHBSTest {
             path[0] = _leaf(2);
             path[1] = _node(0, 0, _leaf(0), _leaf(1));
         }
-        return abi.encode(uint256(leaf), revealed, path);
+        return abi.encode(uint256(leaf), RANDOMIZER, revealed, path);
     }
 
     function _deployVault() internal returns (QBCVault vault) {
@@ -353,7 +365,7 @@ contract QBCHBSTest {
         // Different seed tree: reuse leaf derivation with a tweaked root by
         // committing to a distinct height-2 root value.
         bytes32 root = keccak256("hbs-root-2-tree");
-        return abi.encode(uint8(1), uint8(2), keccak256("hbs-root-2-key-id"), root);
+        return abi.encode(uint8(2), uint8(2), keccak256("hbs-root-2-key-id"), root);
     }
 
     /// @notice executeIntent calldata byte-parity with the Python/Rust clients.
@@ -373,8 +385,13 @@ contract QBCHBSTest {
             verifierVersion: 1,
             keyId: bytes32(0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb)
         });
-        bytes memory signature =
-            abi.encodePacked(keccak256(abi.encodePacked("MOCK_QBC_SIGNATURE_ONLY_FOR_TESTS", bytes("mock-public-key-1"), GOLDEN_DIGEST)));
+        bytes32 intentDigest =
+            bytes32(0x0fb3a38c5cf0cb42a391df049d0d71700ae71ca5051c56bbcb68efef22101ae6);
+        bytes memory signature = abi.encodePacked(
+            keccak256(
+                abi.encodePacked("MOCK_QBC_SIGNATURE_ONLY_FOR_TESTS", bytes("mock-public-key-1"), intentDigest)
+            )
+        );
         bytes memory payload = abi.encodeCall(QBCVault.executeIntent, (intent, bytes(""), signature));
         assert(payload.length == 580);
         assert(

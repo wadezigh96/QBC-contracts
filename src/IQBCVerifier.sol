@@ -3,7 +3,7 @@ pragma solidity ^0.8.26;
 
 /// @title IQBCVerifier
 /// @notice Seam for an experimental post-quantum authorization verifier.
-/// @dev The prototype verifier is QBC-HBS v1, an original experimental
+/// @dev The prototype verifier is QBC-HBS v2, an original experimental
 ///      hash-based construction. A standardized algorithm (for example
 ///      ML-DSA) remains a possible future verifier option behind this seam.
 interface IQBCVerifier {
